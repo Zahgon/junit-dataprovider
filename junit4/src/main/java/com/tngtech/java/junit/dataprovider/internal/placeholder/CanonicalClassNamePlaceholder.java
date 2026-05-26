@@ -17,19 +17,17 @@ package com.tngtech.java.junit.dataprovider.internal.placeholder;
 
 import java.lang.reflect.Method;
 import java.util.Arrays;
-
 import com.tngtech.junit.dataprovider.placeholder.ReplacementData;
-
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 
 @SuppressFBWarnings(value = "NM_SAME_SIMPLE_NAME_AS_SUPERCLASS", justification = "for backwards compatibility and easier migration to core")
-public class CanonicalClassNamePlaceholder
-        extends com.tngtech.junit.dataprovider.placeholder.CanonicalClassNamePlaceholder {
+public class CanonicalClassNamePlaceholder extends com.tngtech.junit.dataprovider.placeholder.CanonicalClassNamePlaceholder {
 
     // -- Begin: copied from origin BasePlaceholder for backwards compatibility reasons --------------------------------
-
     protected Method method;
+
     protected int idx;
+
     protected Object[] parameters;
 
     /**
@@ -40,9 +38,7 @@ public class CanonicalClassNamePlaceholder
      * @param parameters of the current dataprovider test to be executed
      */
     public void setContext(Method method, int idx, Object[] parameters) {
-        this.method = method;
-        this.idx = idx;
-        this.parameters = Arrays.copyOf(parameters, parameters.length);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -55,14 +51,11 @@ public class CanonicalClassNamePlaceholder
      * @return the given {@code formatPattern} containing the generated replacements instead of matching patterns
      */
     public String process(String formatPattern) {
-        ReplacementData data = ReplacementData.of(method, idx, Arrays.asList(parameters));
-        return super.process(data, formatPattern);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // -- End: copied from origin BasePlaceholder for backwards compatibility reasons ----------------------------------
-
     protected String getReplacementFor(String placeholder) {
-        ReplacementData data = ReplacementData.of(method, idx, Arrays.asList(parameters));
-        return super.getReplacementFor(placeholder, data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

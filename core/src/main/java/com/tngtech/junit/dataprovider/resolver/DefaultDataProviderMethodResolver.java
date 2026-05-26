@@ -17,7 +17,6 @@ package com.tngtech.junit.dataprovider.resolver;
 
 import static com.tngtech.junit.dataprovider.Preconditions.checkNotNull;
 import static java.lang.Character.toUpperCase;
-
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
@@ -71,22 +70,7 @@ public class DefaultDataProviderMethodResolver implements DataProviderMethodReso
      */
     @Override
     public List<Method> resolve(DataProviderResolverContext context) {
-        checkNotNull(context, "'context' must not be null");
-
-        List<Method> dataProviderMethods = findAnnotatedMethods(context.getLocations(),
-                context.getDataProviderAnnotationClass());
-
-        List<Method> result = new ArrayList<Method>();
-        for (Method dataProviderMethod : dataProviderMethods) {
-            if (context.useDataProviderNameConvention()) {
-                if (isMatchingNameConvention(context.getTestMethod().getName(), dataProviderMethod.getName())) {
-                    result.add(dataProviderMethod);
-                }
-            } else if (dataProviderMethod.getName().equals(context.getDataProviderName())) {
-                result.add(dataProviderMethod);
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -105,39 +89,11 @@ public class DefaultDataProviderMethodResolver implements DataProviderMethodReso
      * @return the found methods or an empty list
      */
     protected List<Method> findAnnotatedMethods(List<Class<?>> locations, Class<? extends Annotation> annotationClass) {
-        List<Method> result = new ArrayList<Method>();
-        for (Class<?> location : locations) {
-            List<Method> intermediateResult = new ArrayList<Method>();
-            Class<?> currentClass = location;
-            while (currentClass != null) {
-                for (Method method : sorted(currentClass.getDeclaredMethods())) {
-                    Annotation foundAnnotation = method.getAnnotation(annotationClass);
-                    if (foundAnnotation != null && !isMethodShadowedBy(method, intermediateResult)) {
-                        intermediateResult.add(method);
-                    }
-                }
-                currentClass = currentClass.getSuperclass();
-            }
-            result.addAll(intermediateResult);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected boolean isMatchingNameConvention(String testMethodName, String dataProviderMethodName) {
-        if (dataProviderMethodName.equals(testMethodName)) {
-            return true;
-        } else if (dataProviderMethodName.equals(testMethodName.replaceAll("^test", "dataProvider"))) {
-            return true;
-        } else if (dataProviderMethodName.equals(testMethodName.replaceAll("^test", "data"))) {
-            return true;
-        } else if (dataProviderMethodName
-                .equals("dataProvider" + toUpperCase(testMethodName.charAt(0)) + testMethodName.substring(1))) {
-            return true;
-        } else if (dataProviderMethodName
-                .equals("data" + toUpperCase(testMethodName.charAt(0)) + testMethodName.substring(1))) {
-            return true;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,21 +107,12 @@ public class DefaultDataProviderMethodResolver implements DataProviderMethodReso
     private Method[] sorted(Method[] methods) {
         // Comparator for {@link Method}s based upon JUnit 4's {@code org.junit.internal.MethodSorter} implementation.
         Comparator<Method> defaultSorter = new Comparator<Method>() {
+
             @Override
             public int compare(Method method1, Method method2) {
-                String name1 = method1.getName();
-                String name2 = method2.getName();
-                int comparison = name1.hashCode() < name2.hashCode() ? -1 : name1.hashCode() == name2.hashCode() ? 0 : 1;
-                if (comparison == 0) {
-                    comparison = name1.compareTo(name2);
-                    if (comparison == 0) {
-                        comparison = method1.toString().compareTo(method2.toString());
-                    }
-                }
-                return comparison;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         };
-
         Method[] result = Arrays.copyOf(methods, methods.length);
         Arrays.sort(result, defaultSorter);
         return result;

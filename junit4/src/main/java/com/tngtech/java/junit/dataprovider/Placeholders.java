@@ -17,7 +17,6 @@ package com.tngtech.java.junit.dataprovider;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import com.tngtech.java.junit.dataprovider.internal.placeholder.CanonicalClassNamePlaceholder;
 import com.tngtech.java.junit.dataprovider.internal.placeholder.CompleteMethodSignaturePlaceholder;
 import com.tngtech.java.junit.dataprovider.internal.placeholder.IndexPlaceholder;
@@ -45,6 +44,7 @@ import com.tngtech.junit.dataprovider.placeholder.BasePlaceholder;
 public class Placeholders {
 
     private static final List<BasePlaceholder> placeholders = new ArrayList<BasePlaceholder>();
+
     static {
         reset();
     }
@@ -63,7 +63,7 @@ public class Placeholders {
      * @return all {@link BasePlaceholder}s to handle {@link DataProvider#format()} (not a copy!)
      */
     public static List<BasePlaceholder> all() {
-        return placeholders;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -71,12 +71,6 @@ public class Placeholders {
      * again.
      */
     public static void reset() {
-        placeholders.clear();
-        placeholders.add(new CanonicalClassNamePlaceholder());
-        placeholders.add(new CompleteMethodSignaturePlaceholder());
-        placeholders.add(new IndexPlaceholder());
-        placeholders.add(new ParameterPlaceholder());
-        placeholders.add(new SimpleClassNamePlaceholder());
-        placeholders.add(new SimpleMethodNamePlaceholder());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -16,10 +16,8 @@
 package com.tngtech.java.junit.dataprovider;
 
 import static com.tngtech.java.junit.dataprovider.common.Preconditions.checkNotNull;
-
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-
 import org.junit.runner.Description;
 import org.junit.runner.manipulation.Filter;
 
@@ -41,16 +39,14 @@ public class DataProviderFilter extends Filter {
      * This field is package private (= visible) for testing.
      * </p>
      */
-    static final Pattern GENEROUS_DESCRIPTION_PATTERN = Pattern.compile(
-            "(\\p{javaJavaIdentifierStart}\\p{javaJavaIdentifierPart}+)" + "((.*))"
-                    + "\\("
-                        + "((\\p{javaJavaIdentifierStart}\\p{javaJavaIdentifierPart}*\\.)*"
-                            + "\\p{javaJavaIdentifierStart}\\p{javaJavaIdentifierPart}*)"
-                    + "\\)$", Pattern.DOTALL);
+    static final Pattern GENEROUS_DESCRIPTION_PATTERN = Pattern.compile("(\\p{javaJavaIdentifierStart}\\p{javaJavaIdentifierPart}+)" + "((.*))" + "\\(" + "((\\p{javaJavaIdentifierStart}\\p{javaJavaIdentifierPart}*\\.)*" + "\\p{javaJavaIdentifierStart}\\p{javaJavaIdentifierPart}*)" + "\\)$", Pattern.DOTALL);
 
     private static final int GROUP_METHOD_NAME = 1;
+
     private static final int GROUP_METHOD_PARAMS = 2;
+
     private static final int GROUP_METHOD_IDX = 3;
+
     private static final int GROUP_CLASS = 4;
 
     /**
@@ -59,7 +55,7 @@ public class DataProviderFilter extends Filter {
      * <p>
      * This field is package private (= visible) for testing.
      * </p>
-     **/
+     */
     final Filter filter;
 
     /**
@@ -75,31 +71,12 @@ public class DataProviderFilter extends Filter {
 
     @Override
     public boolean shouldRun(Description description) {
-        String filterDescription = filter.describe();
-
-        Matcher filterDescriptionMatcher = DESCRIPTION_PATTERN.matcher(filterDescription);
-        if (filterDescription.contains(" OR ") || filterDescription.contains("exclude ") || !filterDescriptionMatcher.find()) {
-            return filter.shouldRun(description);
-        }
-        String methodName = filterDescriptionMatcher.group(GROUP_METHOD_NAME);
-        String className = filterDescriptionMatcher.group(GROUP_CLASS);
-
-        if (description.isTest()) {
-            return shouldRunTest(description, filterDescriptionMatcher, methodName, className);
-        }
-
-        // explicitly check if any children should to run
-        for (Description each : description.getChildren()) {
-            if (shouldRun(each)) {
-                return true;
-            }
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String describe() {
-        return filter.describe();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean shouldRunTest(Description description, Matcher filterDescriptionMatcher, String methodName, String className) {
@@ -108,8 +85,7 @@ public class DataProviderFilter extends Filter {
             if (filterDescriptionMatcher.group(GROUP_METHOD_IDX) == null) {
                 Matcher generousDescMatcher = GENEROUS_DESCRIPTION_PATTERN.matcher(description.getDisplayName());
                 if (generousDescMatcher.matches()) {
-                    return methodName.equals(generousDescMatcher.group(GROUP_METHOD_NAME))
-                            && className.equals(generousDescMatcher.group(GROUP_CLASS));
+                    return methodName.equals(generousDescMatcher.group(GROUP_METHOD_NAME)) && className.equals(generousDescMatcher.group(GROUP_CLASS));
                 }
             }
             return filter.shouldRun(description);
@@ -117,7 +93,6 @@ public class DataProviderFilter extends Filter {
         if (!methodName.equals(descriptionMatcher.group(GROUP_METHOD_NAME)) || !className.equals(descriptionMatcher.group(GROUP_CLASS))) {
             return false;
         }
-        return filterDescriptionMatcher.group(GROUP_METHOD_PARAMS) == null
-                || filterDescriptionMatcher.group(GROUP_METHOD_IDX).equals(descriptionMatcher.group(GROUP_METHOD_IDX));
+        return filterDescriptionMatcher.group(GROUP_METHOD_PARAMS) == null || filterDescriptionMatcher.group(GROUP_METHOD_IDX).equals(descriptionMatcher.group(GROUP_METHOD_IDX));
     }
 }

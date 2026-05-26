@@ -30,21 +30,7 @@ public class ObjectArrayConverter extends AbstractObjectConverter<Object[]> {
      */
     @Override
     public Object[] convert(Object[] data, boolean isVarargs, Class<?>[] parameterTypes) {
-        Object[] result;
-        if (isVarargs) {
-            result = new Object[parameterTypes.length];
-
-            int lastArgIdx = parameterTypes.length - 1;
-            if (lastArgIdx >= 0) {
-                System.arraycopy(data, 0, result, 0, lastArgIdx);
-            }
-            result[lastArgIdx] = convertVararg(data, parameterTypes[lastArgIdx].getComponentType(), lastArgIdx);
-
-        } else {
-            result = data;
-        }
-        checkIfArgumentsMatchParameterTypes(result, parameterTypes);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Object convertVararg(Object[] data, Class<?> varargComponentType, int nonVarargParameterCount) {
@@ -55,7 +41,6 @@ public class ObjectArrayConverter extends AbstractObjectConverter<Object[]> {
                 return date;
             }
         }
-
         Object varargArray = Array.newInstance(varargComponentType, data.length - nonVarargParameterCount);
         for (int idx = nonVarargParameterCount; idx < data.length; idx++) {
             Array.set(varargArray, idx - nonVarargParameterCount, data[idx]);

@@ -17,10 +17,8 @@ package com.tngtech.junit.dataprovider;
 
 import static com.tngtech.junit.dataprovider.resolver.DataProviderResolverContext.generateLocations;
 import static java.util.Arrays.asList;
-
 import org.junit.jupiter.api.extension.ExtensionContext;
 import org.junit.platform.commons.support.ReflectionSupport;
-
 import com.tngtech.junit.dataprovider.convert.ConverterContext;
 import com.tngtech.junit.dataprovider.resolver.DataProviderResolverContext;
 
@@ -34,29 +32,22 @@ public class UseDataProviderExtension extends UseDataProviderInvocationContextPr
     }
 
     @Override
-    protected DataProviderResolverContext getDataProviderResolverContext(ExtensionContext extensionContext,
-            UseDataProvider testAnnotation) {
-        return new DataProviderResolverContext(extensionContext.getRequiredTestMethod(),
-                asList(testAnnotation.resolver()), testAnnotation.resolveStrategy(),
-                generateLocations(extensionContext.getRequiredTestClass(), testAnnotation.location()),
-                DataProvider.class, testAnnotation.value());
+    protected DataProviderResolverContext getDataProviderResolverContext(ExtensionContext extensionContext, UseDataProvider testAnnotation) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected ConverterContext getConverterContext(DataProvider dataProvider) {
-        return new ConverterContext(ReflectionSupport.newInstance(dataProvider.objectArrayConverter()),
-                ReflectionSupport.newInstance(dataProvider.singleArgConverter()),
-                ReflectionSupport.newInstance(dataProvider.stringConverter()), dataProvider.splitBy(),
-                dataProvider.convertNulls(), dataProvider.trimValues(), dataProvider.ignoreEnumCase());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected boolean cacheDataProviderResult(DataProvider dataProviderAnnotation) {
-        return dataProviderAnnotation.cache();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected DisplayNameContext getDisplayNameContext(DataProvider dataProvider) {
-        return new DisplayNameContext(dataProvider.formatter(), dataProvider.format(), getDefaultPlaceholders());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

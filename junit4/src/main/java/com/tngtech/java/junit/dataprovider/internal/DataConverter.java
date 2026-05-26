@@ -16,18 +16,15 @@
 package com.tngtech.java.junit.dataprovider.internal;
 
 import static com.tngtech.java.junit.dataprovider.common.Preconditions.checkNotNull;
-
 import java.lang.reflect.Method;
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
 import java.util.List;
-
 import com.tngtech.java.junit.dataprovider.DataProvider;
 import com.tngtech.java.junit.dataprovider.internal.convert.ObjectArrayConverter;
 import com.tngtech.java.junit.dataprovider.internal.convert.SingleArgConverter;
 import com.tngtech.java.junit.dataprovider.internal.convert.StringConverter;
 import com.tngtech.junit.dataprovider.convert.ConverterContext;
-
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 
 /**
@@ -37,7 +34,9 @@ import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 public class DataConverter extends com.tngtech.junit.dataprovider.convert.DataConverter {
 
     private ObjectArrayConverter objectArrayConverter;
+
     private SingleArgConverter singleArgConverter;
+
     private StringConverter stringConverter;
 
     public DataConverter() {
@@ -64,15 +63,7 @@ public class DataConverter extends com.tngtech.junit.dataprovider.convert.DataCo
      * @return {@code true} iif given {@code type} can be converted.
      */
     public boolean canConvert(Type type) {
-        if (type instanceof Class) {
-            return Object[][].class.equals(type) || Object[].class.equals(type) || String[].class.equals(type);
-        }
-
-        if (type instanceof ParameterizedType) {
-            ParameterizedType parameterizedType = (ParameterizedType) type;
-            return Iterable.class.isAssignableFrom((Class<?>) parameterizedType.getRawType());
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,23 +82,18 @@ public class DataConverter extends com.tngtech.junit.dataprovider.convert.DataCo
      * @throws ClassCastException iif {@code data} is not a compatible type
      */
     public List<Object[]> convert(Object data, boolean isVarargs, Class<?>[] parameterTypes, DataProvider dataProvider) {
-        checkNotNull(dataProvider, "dataProvider must not be null");
-
-        ConverterContext context = new ConverterContext(objectArrayConverter, singleArgConverter, stringConverter,
-                dataProvider.splitBy(), dataProvider.convertNulls(), dataProvider.trimValues(),
-                dataProvider.ignoreEnumCase());
-        return super.convert(data, isVarargs, parameterTypes, context);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setObjectArrayConverter(ObjectArrayConverter objectArrayConverter) {
-        this.objectArrayConverter = objectArrayConverter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSingleArgConverter(SingleArgConverter singleArgConverter) {
-        this.singleArgConverter = singleArgConverter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setStringConverter(StringConverter stringConverter) {
-        this.stringConverter = stringConverter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

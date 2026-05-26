@@ -17,17 +17,13 @@ package com.tngtech.java.junit.dataprovider.internal;
 
 import static com.tngtech.java.junit.dataprovider.common.Preconditions.checkNotNull;
 import static java.util.Collections.singletonList;
-
 import java.util.ArrayList;
 import java.util.List;
-
 import org.junit.runners.model.FrameworkMethod;
 import org.junit.runners.model.TestClass;
-
 import com.tngtech.java.junit.dataprovider.DataProvider;
 import com.tngtech.java.junit.dataprovider.DataProviderMethodResolver;
 import com.tngtech.java.junit.dataprovider.UseDataProvider;
-
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 
 /**
@@ -66,9 +62,7 @@ import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
  * </ul>
  */
 @SuppressFBWarnings(value = "NM_SAME_SIMPLE_NAME_AS_SUPERCLASS", justification = "for backwards compatibility and easier migration to core")
-public class DefaultDataProviderMethodResolver
-        extends com.tngtech.junit.dataprovider.resolver.DefaultDataProviderMethodResolver
-        implements DataProviderMethodResolver {
+public class DefaultDataProviderMethodResolver extends com.tngtech.junit.dataprovider.resolver.DefaultDataProviderMethodResolver implements DataProviderMethodResolver {
 
     /**
      * {@inheritDoc}
@@ -80,47 +74,18 @@ public class DefaultDataProviderMethodResolver
      */
     @Override
     public List<FrameworkMethod> resolve(FrameworkMethod testMethod, UseDataProvider useDataProvider) {
-        checkNotNull(testMethod, "testMethod must not be null");
-        checkNotNull(useDataProvider, "useDataProvider must not be null");
-
-        List<TestClass> dataProviderLocations = findDataProviderLocations(testMethod, useDataProvider.location());
-        return findDataProviderMethods(dataProviderLocations, testMethod.getName(), useDataProvider.value());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected List<TestClass> findDataProviderLocations(FrameworkMethod testMethod, Class<?>[] useDataProviderLocation) {
-        if (useDataProviderLocation.length == 0) {
-            return singletonList(new TestClass(testMethod.getMethod().getDeclaringClass()));
-        }
-
-        List<TestClass> result = new ArrayList<TestClass>();
-        for (Class<?> location : useDataProviderLocation) {
-            result.add(new TestClass(location));
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected List<FrameworkMethod> findDataProviderMethods(List<TestClass> locations, String testMethodName, String useDataProviderValue) {
-        List<FrameworkMethod> result = new ArrayList<FrameworkMethod>();
-        for (TestClass location : locations) {
-            FrameworkMethod method = findDataProviderMethod(location, testMethodName, useDataProviderValue);
-            if (method != null) {
-                result.add(method);
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected FrameworkMethod findDataProviderMethod(TestClass location, String testMethodName, String useDataProviderValue) {
-        List<FrameworkMethod> dataProviderMethods = location.getAnnotatedMethods(DataProvider.class);
-        for (FrameworkMethod dataProviderMethod : dataProviderMethods) {
-            if (UseDataProvider.DEFAULT_VALUE.equals(useDataProviderValue)) {
-                if (isMatchingNameConvention(testMethodName, dataProviderMethod.getName())) {
-                    return dataProviderMethod;
-                }
-            } else if (dataProviderMethod.getName().equals(useDataProviderValue)) {
-                return dataProviderMethod;
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

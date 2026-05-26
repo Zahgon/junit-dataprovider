@@ -18,10 +18,8 @@ package com.tngtech.junit.dataprovider;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Method;
 import java.util.stream.Stream;
-
 import org.junit.jupiter.api.extension.ExtensionContext;
 import org.junit.jupiter.api.extension.TestTemplateInvocationContext;
-
 import com.tngtech.junit.dataprovider.convert.ConverterContext;
 import com.tngtech.junit.dataprovider.convert.DataConverter;
 
@@ -34,11 +32,9 @@ import com.tngtech.junit.dataprovider.convert.DataConverter;
  * @see DataProvider#value()
  * @see DataProviderExtension
  */
-public abstract class DataProviderInvocationContextProvider<TEST_ANNOTATION extends Annotation>
-        extends AbstractDataProviderInvocationContextProvider<TEST_ANNOTATION> {
+public abstract class DataProviderInvocationContextProvider<TEST_ANNOTATION extends Annotation> extends AbstractDataProviderInvocationContextProvider<TEST_ANNOTATION> {
 
-    protected DataProviderInvocationContextProvider(Class<TEST_ANNOTATION> annotationClass,
-            DataConverter dataConverter) {
+    protected DataProviderInvocationContextProvider(Class<TEST_ANNOTATION> annotationClass, DataConverter dataConverter) {
         super(annotationClass, dataConverter);
     }
 
@@ -47,11 +43,8 @@ public abstract class DataProviderInvocationContextProvider<TEST_ANNOTATION exte
     }
 
     @Override
-    protected Stream<TestTemplateInvocationContext> provideInvocationContexts(ExtensionContext extensionContext,
-            TEST_ANNOTATION testAnnotation) {
-        Method testMethod = extensionContext.getRequiredTestMethod();
-        return convertData(testMethod, getData(testAnnotation), getConverterContext(testAnnotation))
-                .map(d -> new DataProviderInvocationContext(testMethod, d, getDisplayNameContext(testAnnotation)));
+    protected Stream<TestTemplateInvocationContext> provideInvocationContexts(ExtensionContext extensionContext, TEST_ANNOTATION testAnnotation) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

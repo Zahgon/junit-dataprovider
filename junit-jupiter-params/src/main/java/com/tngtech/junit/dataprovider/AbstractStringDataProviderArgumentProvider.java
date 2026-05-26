@@ -18,11 +18,9 @@ package com.tngtech.junit.dataprovider;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Method;
 import java.util.stream.Stream;
-
 import org.junit.jupiter.api.extension.ExtensionContext;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.support.ParameterDeclarations;
-
 import com.tngtech.junit.dataprovider.convert.ConverterContext;
 import com.tngtech.junit.dataprovider.convert.DataConverter;
 
@@ -35,8 +33,7 @@ import com.tngtech.junit.dataprovider.convert.DataConverter;
  * @see DataProvider#value()
  * @see StringDataProviderArgumentProvider
  */
-public abstract class AbstractStringDataProviderArgumentProvider<SOURCE_ANNOTATION extends Annotation>
-        extends AbstractDataProviderArgumentProvider<SOURCE_ANNOTATION> {
+public abstract class AbstractStringDataProviderArgumentProvider<SOURCE_ANNOTATION extends Annotation> extends AbstractDataProviderArgumentProvider<SOURCE_ANNOTATION> {
 
     protected AbstractStringDataProviderArgumentProvider(DataConverter dataConverter) {
         super(dataConverter);
@@ -48,8 +45,7 @@ public abstract class AbstractStringDataProviderArgumentProvider<SOURCE_ANNOTATI
 
     @Override
     public Stream<? extends Arguments> provideArguments(ParameterDeclarations declarations, ExtensionContext extensionContext) {
-        Method testMethod = extensionContext.getRequiredTestMethod();
-        return convertData(testMethod, getData(sourceAnnotation), getConverterContext(sourceAnnotation));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

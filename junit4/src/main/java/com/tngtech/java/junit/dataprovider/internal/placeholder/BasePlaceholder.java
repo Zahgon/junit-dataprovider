@@ -17,11 +17,9 @@ package com.tngtech.java.junit.dataprovider.internal.placeholder;
 
 import java.lang.reflect.Method;
 import java.util.Arrays;
-
 import com.tngtech.java.junit.dataprovider.DataProvider;
 import com.tngtech.java.junit.dataprovider.Placeholders;
 import com.tngtech.junit.dataprovider.placeholder.ReplacementData;
-
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 
 /**
@@ -40,7 +38,9 @@ import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 public abstract class BasePlaceholder extends com.tngtech.junit.dataprovider.placeholder.BasePlaceholder {
 
     protected Method method;
+
     protected int idx;
+
     protected Object[] parameters;
 
     /**
@@ -63,9 +63,7 @@ public abstract class BasePlaceholder extends com.tngtech.junit.dataprovider.pla
      * @param parameters of the current dataprovider test to be executed
      */
     public void setContext(Method method, int idx, Object[] parameters) {
-        this.method = method;
-        this.idx = idx;
-        this.parameters = Arrays.copyOf(parameters, parameters.length);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,8 +80,7 @@ public abstract class BasePlaceholder extends com.tngtech.junit.dataprovider.pla
      * @return the given {@code formatPattern} containing the generated replacements instead of matching patterns
      */
     public String process(String formatPattern) {
-        ReplacementData data = ReplacementData.of(method, idx, Arrays.asList(parameters));
-        return super.process(data, formatPattern);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

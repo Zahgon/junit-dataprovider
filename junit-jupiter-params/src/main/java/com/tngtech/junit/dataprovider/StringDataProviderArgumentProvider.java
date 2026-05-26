@@ -16,7 +16,6 @@
 package com.tngtech.junit.dataprovider;
 
 import org.junit.platform.commons.support.ReflectionSupport;
-
 import com.tngtech.junit.dataprovider.convert.ConverterContext;
 
 /**
@@ -26,19 +25,16 @@ class StringDataProviderArgumentProvider extends AbstractStringDataProviderArgum
 
     @Override
     public void accept(DataProvider sourceAnnotation) {
-        this.sourceAnnotation = sourceAnnotation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Object getData(DataProvider dataProvider) {
-        return dataProvider.value();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected ConverterContext getConverterContext(DataProvider dataProvider) {
-        return new ConverterContext(ReflectionSupport.newInstance(dataProvider.objectArrayConverter()),
-                ReflectionSupport.newInstance(dataProvider.singleArgConverter()),
-                ReflectionSupport.newInstance(dataProvider.stringConverter()), dataProvider.splitBy(),
-                dataProvider.convertNulls(), dataProvider.trimValues(), dataProvider.ignoreEnumCase());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -16,7 +16,6 @@
 package com.tngtech.junit.dataprovider.placeholder;
 
 import java.util.Arrays;
-
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 
 /**
@@ -49,8 +48,11 @@ import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 abstract class AbstractArgumentPlaceholder extends BasePlaceholder {
 
     protected static final class FromAndTo {
+
         protected final int from;
+
         protected final int to;
+
         protected FromAndTo(int from, int to) {
             this.from = from;
             this.to = to;
@@ -83,80 +85,31 @@ abstract class AbstractArgumentPlaceholder extends BasePlaceholder {
      * @return the wrapped {@link FromAndTo} for the subscript contained in given {@code placeholder} starting at given
      *         position {@code subscriptStartIndex} and applied on the given {@code argumentCount}
      */
-    FromAndTo calcFromAndToForSubscriptAndArguments(String placeholder, int subscriptStartIndex,
-            int argumentCount) {
-        String subscript = placeholder.substring(subscriptStartIndex, placeholder.length() - 1);
-
-        int from;
-        int to;
-        if (subscript.contains("..")) {
-            String[] split = subscript.split("\\.\\.");
-
-            from = Integer.parseInt(split[0]);
-            to = Integer.parseInt(split[1]);
-        } else {
-            from = Integer.parseInt(subscript);
-            to = from;
-        }
-
-        from = (from >= 0) ? from : argumentCount + from;
-        to = (to >= 0) ? to + 1 : argumentCount + to + 1;
-        return new FromAndTo(from, to);
+    FromAndTo calcFromAndToForSubscriptAndArguments(String placeholder, int subscriptStartIndex, int argumentCount) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressFBWarnings(value = "RCN_REDUNDANT_NULLCHECK_OF_NONNULL_VALUE", justification = "false positive if 'param.toString()' returns 'null'")
     protected String format(Object param) {
-        if (param == null) {
-            return STRING_NULL;
-
-        } else if (param.getClass().isArray()) {
-            if (param.getClass().getComponentType().isPrimitive()) {
-                return formatPrimitiveArray(param);
-            }
-            return "[" + formatArray((Object[]) param) + "]";
-
-        } else if (param instanceof String && ((String) param).isEmpty()) {
-            return STRING_EMPTY;
-
-        }
-
-        String result;
-        if (param instanceof String) {
-            result = (String) param;
-        } else {
-            result = param.toString();
-        }
-        if (result == null) { // maybe null if "param.toString()" returns null
-            return STRING_NULL;
-        }
-        result = result.replaceAll("\0", "\\\\0").replaceAll("\r", "\\\\r").replaceAll("\n", "\\\\n");
-        return replaceNonPrintableChars(result, STRING_NON_PRINTABLE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String formatPrimitiveArray(Object primitiveArray) {
         Class<?> componentType = primitiveArray.getClass().getComponentType();
-
         if (boolean.class.equals(componentType)) {
             return Arrays.toString((boolean[]) primitiveArray);
-
         } else if (byte.class.equals(componentType)) {
             return Arrays.toString((byte[]) primitiveArray);
-
         } else if (char.class.equals(componentType)) {
             return Arrays.toString((char[]) primitiveArray);
-
         } else if (short.class.equals(componentType)) {
             return Arrays.toString((short[]) primitiveArray);
-
         } else if (int.class.equals(componentType)) {
             return Arrays.toString((int[]) primitiveArray);
-
         } else if (long.class.equals(componentType)) {
             return Arrays.toString((long[]) primitiveArray);
-
         } else if (float.class.equals(componentType)) {
             return Arrays.toString((float[]) primitiveArray);
-
         } else if (double.class.equals(componentType)) {
             return Arrays.toString((double[]) primitiveArray);
         }
@@ -176,20 +129,23 @@ abstract class AbstractArgumentPlaceholder extends BasePlaceholder {
 
     private String replaceNonPrintableChars(String input, String replacement) {
         StringBuilder result = new StringBuilder();
-        for (int offset = 0; offset < input.length();) {
+        for (int offset = 0; offset < input.length(); ) {
             int codePoint = input.codePointAt(offset);
             offset += Character.charCount(codePoint);
-
             // Replace invisible control characters and unused code points
-            switch (Character.getType(codePoint)) {
-                case Character.CONTROL: // \p{Cc}
-                case Character.FORMAT: // \p{Cf}
-                case Character.PRIVATE_USE: // \p{Co}
-                case Character.SURROGATE: // \p{Cs}
-                case Character.UNASSIGNED: // \p{Cn}
+            switch(Character.getType(codePoint)) {
+                // \p{Cc}
+                case Character.CONTROL:
+                // \p{Cf}
+                case Character.FORMAT:
+                // \p{Co}
+                case Character.PRIVATE_USE:
+                // \p{Cs}
+                case Character.SURROGATE:
+                case // \p{Cn}
+                Character.UNASSIGNED:
                     result.append(replacement);
                     break;
-
                 default:
                     result.append(Character.toChars(codePoint));
                     break;

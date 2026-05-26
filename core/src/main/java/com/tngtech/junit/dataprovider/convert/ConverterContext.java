@@ -82,9 +82,7 @@ public class ConverterContext {
      */
     private final StringConverter stringConverter;
 
-    public ConverterContext(ObjectArrayConverter objectArrayConverter, SingleArgConverter singleArgConverter,
-            StringConverter stringConverter, String splitBy, boolean convertNulls, boolean trimValues,
-            boolean ignoreEnumCase) {
+    public ConverterContext(ObjectArrayConverter objectArrayConverter, SingleArgConverter singleArgConverter, StringConverter stringConverter, String splitBy, boolean convertNulls, boolean trimValues, boolean ignoreEnumCase) {
         this.splitBy = checkNotNull(splitBy, "'splitBy' must not be null");
         this.convertNulls = convertNulls;
         this.trimValues = trimValues;
@@ -95,15 +93,14 @@ public class ConverterContext {
     }
 
     public ConverterContext(String splitBy, boolean convertNulls, boolean trimValues, boolean ignoreEnumCase) {
-        this(new ObjectArrayConverter(), new SingleArgConverter(), new StringConverter(), splitBy, convertNulls,
-                trimValues, ignoreEnumCase);
+        this(new ObjectArrayConverter(), new SingleArgConverter(), new StringConverter(), splitBy, convertNulls, trimValues, ignoreEnumCase);
     }
 
     /**
      * @return the delimiting regular expression by which the regex-separated {@link String}s are split.
      */
     public String getSplitBy() {
-        return splitBy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -111,7 +108,7 @@ public class ConverterContext {
      *         to {@code null} (= {@code true}) or used as {@link String} (= {@code false}).
      */
     public boolean isConvertNulls() {
-        return convertNulls;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -119,7 +116,7 @@ public class ConverterContext {
      *         otherwise.
      */
     public boolean isTrimValues() {
-        return trimValues;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -127,7 +124,7 @@ public class ConverterContext {
      *         for the corresponding {@link Enum} values is case-insensitive.
      */
     public boolean isIgnoreEnumCase() {
-        return ignoreEnumCase;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -135,7 +132,7 @@ public class ConverterContext {
      *         {@link ObjectArrayConverter}.
      */
     public ObjectArrayConverter getObjectArrayConverter() {
-        return objectArrayConverter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -143,13 +140,13 @@ public class ConverterContext {
      *         {@link SingleArgConverter}.
      */
     public SingleArgConverter getSingleArgConverter() {
-        return singleArgConverter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the {@link StringConverter} to use for data conversion. Defaults to instance of {@link StringConverter}.
      */
     public StringConverter getStringConverter() {
-        return stringConverter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

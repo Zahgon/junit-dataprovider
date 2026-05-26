@@ -16,16 +16,13 @@
 package com.tngtech.junit.dataprovider;
 
 import static com.tngtech.junit.dataprovider.Preconditions.checkNotNull;
-
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Method;
 import java.util.List;
 import java.util.stream.Stream;
-
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.ArgumentsProvider;
 import org.junit.jupiter.params.support.AnnotationConsumer;
-
 import com.tngtech.junit.dataprovider.convert.ConverterContext;
 import com.tngtech.junit.dataprovider.convert.DataConverter;
 
@@ -34,8 +31,7 @@ import com.tngtech.junit.dataprovider.convert.DataConverter;
  *
  * @param <SOURCE_ANNOTATION> annotation type used on test method for which this argument provider is concerned
  */
-abstract class AbstractDataProviderArgumentProvider<SOURCE_ANNOTATION extends Annotation>
-        implements ArgumentsProvider, AnnotationConsumer<SOURCE_ANNOTATION> {
+abstract class AbstractDataProviderArgumentProvider<SOURCE_ANNOTATION extends Annotation> implements ArgumentsProvider, AnnotationConsumer<SOURCE_ANNOTATION> {
 
     /**
      * The {@link DataConverter} to be used to convert from supported return types of any dataprovider to {@link List}
@@ -80,10 +76,6 @@ abstract class AbstractDataProviderArgumentProvider<SOURCE_ANNOTATION extends An
      * @throws NullPointerException if and only if one of the given arguments is {@code null}
      */
     protected Stream<? extends Arguments> convertData(Method testMethod, Object data, ConverterContext context) {
-        checkNotNull(testMethod, "'testMethod' must not be null");
-        checkNotNull(data, "'data' must not be null");
-        checkNotNull(context, "'context' must not be null");
-
-        return dataConverter.convert(data, testMethod.isVarArgs(), testMethod.getParameterTypes(), context).stream().map(Arguments::of);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -17,22 +17,21 @@ package com.tngtech.junit.dataprovider;
 
 import static com.tngtech.junit.dataprovider.Preconditions.checkNotNull;
 import static java.util.Collections.singletonList;
-
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
-
 import org.junit.jupiter.api.extension.Extension;
 import org.junit.jupiter.api.extension.TestTemplateInvocationContext;
 import org.junit.platform.commons.util.ReflectionUtils;
-
 import com.tngtech.junit.dataprovider.format.DataProviderPlaceholderFormatter;
 import com.tngtech.junit.dataprovider.format.DataProviderTestNameFormatter;
 
 class DataProviderInvocationContext implements TestTemplateInvocationContext {
 
     private final Method testMethod;
+
     private final List<Object> arguments;
+
     private final DisplayNameContext displayNameContext;
 
     DataProviderInvocationContext(Method testMethod, List<Object> arguments, DisplayNameContext displayNameContext) {
@@ -43,16 +42,11 @@ class DataProviderInvocationContext implements TestTemplateInvocationContext {
 
     @Override
     public String getDisplayName(int invocationIndex) {
-        Class<? extends DataProviderTestNameFormatter> formatter = displayNameContext.getFormatter();
-        if (formatter == null || DataProviderPlaceholderFormatter.class.equals(formatter)) {
-            return new DataProviderPlaceholderFormatter(displayNameContext.getFormat(),
-                    displayNameContext.getPlaceholders()).format(testMethod, invocationIndex, arguments);
-        }
-        return ReflectionUtils.newInstance(formatter).format(testMethod, invocationIndex, arguments);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Extension> getAdditionalExtensions() {
-        return singletonList(new DataProviderParameterResolver(arguments));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

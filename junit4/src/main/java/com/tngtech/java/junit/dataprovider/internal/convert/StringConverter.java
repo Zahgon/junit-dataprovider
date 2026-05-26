@@ -16,11 +16,9 @@
 package com.tngtech.java.junit.dataprovider.internal.convert;
 
 import java.lang.annotation.Annotation;
-
 import com.tngtech.java.junit.dataprovider.DataProvider;
 import com.tngtech.junit.dataprovider.convert.ConverterContext;
 import com.tngtech.junit.dataprovider.format.DataProviderTestNameFormatter;
-
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 
 @SuppressFBWarnings(value = "NM_SAME_SIMPLE_NAME_AS_SUPERCLASS", justification = "for backwards compatibility and easier migration to core")
@@ -42,32 +40,23 @@ public class StringConverter extends com.tngtech.junit.dataprovider.convert.Stri
      * @throws IllegalArgumentException iif count of split data and parameter types does not match or argument cannot be
      *             converted to required type
      */
-    public Object[] convert(String data, boolean isVarargs, Class<?>[] parameterTypes, DataProvider dataProvider,
-            int rowIdx) {
-        ConverterContext context = new ConverterContext(dataProvider.splitBy(), dataProvider.convertNulls(),
-                dataProvider.trimValues(), dataProvider.ignoreEnumCase());
-        return super.convert(data, isVarargs, parameterTypes, context, rowIdx);
+    public Object[] convert(String data, boolean isVarargs, Class<?>[] parameterTypes, DataProvider dataProvider, int rowIdx) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String[] splitBy(String data, String regex) {
-        return super.splitBy(data, regex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void checkArgumentsAndParameterCount(int argCount, int paramCount, boolean isVarargs, int rowIdx) {
-        if ((isVarargs && paramCount - 1 > argCount) || (!isVarargs && paramCount != argCount)) {
-            throw new IllegalArgumentException(
-                    String.format("Test method expected %s%d parameters but got %d arguments in row %d",
-                            (isVarargs) ? "at least " : "", paramCount - (isVarargs ? 1 : 0), argCount, rowIdx));
-        }
-        super.checkArgumentsAndParameterCount(argCount, paramCount, isVarargs, rowIdx);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Object customConvertValue(String str, Class<?> targetType, ConverterContext context) {
-        DataProvider dataProvider = createProxyDataProvider(context);
-        return customConvertValue(str, targetType, dataProvider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,79 +69,76 @@ public class StringConverter extends com.tngtech.junit.dataprovider.convert.Stri
      *         Later will imply that normal conversions try to apply.
      */
     protected Object customConvertValue(String str, Class<?> targetType, DataProvider dataProvider) {
-        return OBJECT_NO_CONVERSION;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Object convertPrimaryOrWrapper(String str, Class<?> targetType) {
-        return super.convertPrimaryOrWrapper(str, targetType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Object convertToLong(String str) {
-        return super.convertToLong(str);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("rawtypes")
     protected Object convertToEnumValue(String str, Class<Enum> enumType, boolean ignoreEnumCase) {
-        return super.convertToEnumValue(str, enumType, ignoreEnumCase);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Object tryConvertUsingSingleStringParamConstructor(String str, Class<?> targetType) {
-        return super.tryConvertUsingSingleStringParamConstructor(str, targetType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private DataProvider createProxyDataProvider(final ConverterContext context) {
         return new DataProvider() {
+
             @Override
             public Class<? extends Annotation> annotationType() {
-                return DataProvider.class;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String[] value() {
-                throw new UnsupportedOperationException(
-                        "Sorry, this operation is not available anymore. Please create an issue if you still need it.");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public boolean trimValues() {
-                return context.isTrimValues();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String splitBy() {
-                return context.getSplitBy();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public boolean ignoreEnumCase() {
-                return context.isIgnoreEnumCase();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public boolean cache() {
-                throw new UnsupportedOperationException(
-                        "Sorry, this operation is not available anymore. Please create an issue if you still need it.");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public String format() {
-                throw new UnsupportedOperationException(
-                        "Sorry, this operation is not available anymore. Please create an issue if you still need it.");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public Class<? extends DataProviderTestNameFormatter> formatter() {
-                throw new UnsupportedOperationException(
-                        "Sorry, this operation is not available anymore. Please create an issue if you still need it.");
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public boolean convertNulls() {
-                return context.isConvertNulls();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         };
     }

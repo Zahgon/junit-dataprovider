@@ -16,7 +16,6 @@
 package com.tngtech.java.junit.dataprovider;
 
 import static com.tngtech.java.junit.dataprovider.common.Preconditions.checkNotNull;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -35,8 +34,8 @@ public class DataProviders {
      * @return an {@link Object} array containing all the given {@code args}
      * @see #$$
      */
-    public static Object[] $(Object... args) { // define it with <T> produces var-args warning on user side for java < 6
-        return com.tngtech.junit.dataprovider.DataProviders.$(args);
+    public static Object[] $(Object... args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -59,7 +58,7 @@ public class DataProviders {
      * @see #$
      */
     public static Object[][] $$(Object[]... args) {
-        return com.tngtech.junit.dataprovider.DataProviders.$$(args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -69,7 +68,7 @@ public class DataProviders {
      * @return an array which contains {@link Object} arrays for each single argument
      */
     public static Object[][] testForEach(Object... args) {
-        return com.tngtech.junit.dataprovider.DataProviders.testForEach(args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,7 +83,6 @@ public class DataProviders {
     @Deprecated
     public static <T> Object[][] testForEach(Iterable<T> args) {
         checkNotNull(args, "args must not be null");
-
         List<T> list = new ArrayList<T>();
         for (T arg : args) {
             list.add(arg);
@@ -101,7 +99,7 @@ public class DataProviders {
      * @throws NullPointerException iif given {@code enumClass} is {@code null}
      */
     public static <E extends Enum<E>> Object[][] testForEach(Class<E> enumClass) {
-        return com.tngtech.junit.dataprovider.DataProviders.testForEach(enumClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -118,6 +116,6 @@ public class DataProviders {
      * @return an {@link Object} array array containing the cross product of the given {@code rows}
      */
     public static Object[][] crossProduct(Object[][] rows1, Object[][] rows2) {
-        return com.tngtech.junit.dataprovider.DataProviders.crossProduct(rows1, rows2);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

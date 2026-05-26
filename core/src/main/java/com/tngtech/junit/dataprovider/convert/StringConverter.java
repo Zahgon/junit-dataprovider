@@ -37,60 +37,28 @@ public class StringConverter {
      *             argument cannot be converted to required type
      */
     public Object[] convert(String data, boolean isVarargs, Class<?>[] parameterTypes, ConverterContext context, int rowIdx) {
-        if (data == null) {
-            return new Object[] { null };
-        }
-        if (parameterTypes.length == 1) {
-            if (isVarargs) {
-                if (data.isEmpty()) {
-                    return new Object[] { Array.newInstance(parameterTypes[0].getComponentType(), 0) };
-                }
-            } else {
-                return new Object[] { convertValue(data, parameterTypes[0], context) };
-            }
-        }
-
-        String[] splitData = splitBy(data, context.getSplitBy());
-
-        checkArgumentsAndParameterCount(splitData.length, parameterTypes.length, isVarargs, rowIdx);
-
-        return convert(splitData, isVarargs, parameterTypes, context);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected String[] splitBy(String data, String regex) {
-        // add trailing null terminator that split for "regex" ending data works properly
-        String[] splitData = (data + "\0").split(regex);
-
-        // remove added null terminator
-        int lastItemIdx = splitData.length - 1;
-        splitData[lastItemIdx] = splitData[lastItemIdx].substring(0, splitData[lastItemIdx].length() - 1);
-
-        return splitData;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void checkArgumentsAndParameterCount(int argCount, int paramCount, boolean isVarargs, int rowIdx) {
-        if ((isVarargs && paramCount - 1 > argCount) || (!isVarargs && paramCount < argCount)) {
-            throw new IllegalArgumentException(
-                    String.format("%sest method has %d parameters but got %s%d arguments in row %d",
-                            (isVarargs) ? "Varargs t" : "T", paramCount, (isVarargs) ? "only " : "", argCount, rowIdx));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Object[] convert(String[] splitData, boolean isVarargs, Class<?>[] parameterTypes, ConverterContext context) {
-        Object[] result= new Object[(isVarargs) ? parameterTypes.length : splitData.length];
-
+        Object[] result = new Object[(isVarargs) ? parameterTypes.length : splitData.length];
         int nonVarargParametersLength = (isVarargs) ? parameterTypes.length - 1 : splitData.length;
         for (int idx = 0; idx < nonVarargParametersLength; idx++) {
             result[idx] = convertValue(splitData[idx], parameterTypes[idx], context);
         }
-
         if (isVarargs) {
             Class<?> varargComponentType = parameterTypes[nonVarargParametersLength].getComponentType();
-
             Object varargArray = Array.newInstance(varargComponentType, splitData.length - parameterTypes.length + 1);
             for (int idx = nonVarargParametersLength; idx < splitData.length; idx++) {
-                Array.set(varargArray, idx - nonVarargParametersLength,
-                        convertValue(splitData[idx], varargComponentType, context));
+                Array.set(varargArray, idx - nonVarargParametersLength, convertValue(splitData[idx], varargComponentType, context));
             }
             result[nonVarargParametersLength] = varargArray;
         }
@@ -102,44 +70,34 @@ public class StringConverter {
         if (context.isConvertNulls() && ConverterContext.NULL.equals(str)) {
             return null;
         }
-
         Object tmp = customConvertValue(str, targetType, context);
         if (tmp != OBJECT_NO_CONVERSION) {
             return tmp;
         }
-
         if (String.class.equals(targetType)) {
             return str;
         }
-
         Object primaryOrWrapper = convertPrimaryOrWrapper(str, targetType);
         if (primaryOrWrapper != null) {
             return primaryOrWrapper;
         }
-
         if (targetType.isEnum()) {
             @SuppressWarnings({ "unchecked", "rawtypes" })
             Class<Enum> enumType = (Class<Enum>) targetType;
             return convertToEnumValue(str, enumType, context.isIgnoreEnumCase());
         }
-
         if (Class.class.equals(targetType)) {
             try {
                 return Class.forName(str);
             } catch (Exception e) {
-                throw new IllegalArgumentException(
-                        String.format("Unable to instantiate '%s' for '%s'", targetType.getSimpleName(), str), e);
+                throw new IllegalArgumentException(String.format("Unable to instantiate '%s' for '%s'", targetType.getSimpleName(), str), e);
             }
         }
-
         Object result = tryConvertUsingSingleStringParamConstructor(str, targetType);
         if (result != null) {
             return result;
         }
-
-        throw new IllegalArgumentException(String.format(
-                "Type '%s' is not supported as parameter type of test methods. Supported types are primitive types and their wrappers, 'Enum' values, 'String's, and types having a single 'String' parameter constructor.",
-                targetType.getSimpleName()));
+        throw new IllegalArgumentException(String.format("Type '%s' is not supported as parameter type of test methods. Supported types are primitive types and their wrappers, 'Enum' values, 'String's, and types having a single 'String' parameter constructor.", targetType.getSimpleName()));
     }
 
     /**
@@ -153,89 +111,23 @@ public class StringConverter {
      */
     @SuppressWarnings("unused")
     protected Object customConvertValue(String str, Class<?> targetType, ConverterContext context) {
-        return OBJECT_NO_CONVERSION;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Object convertPrimaryOrWrapper(String str, Class<?> targetType) {
-        try {
-            if (boolean.class.equals(targetType) || Boolean.class.equals(targetType)) {
-                return Boolean.valueOf(str);
-            }
-            if (byte.class.equals(targetType) || Byte.class.equals(targetType)) {
-                return Byte.valueOf(str);
-            }
-            if (char.class.equals(targetType) || Character.class.equals(targetType)) {
-                if (str.length() == 1) {
-                    return str.charAt(0);
-                }
-                throw new IllegalArgumentException(
-                        String.format("'%s' cannot be converted to type '%s'.", str, targetType.getSimpleName()));
-            }
-            if (short.class.equals(targetType) || Short.class.equals(targetType)) {
-                return Short.valueOf(str);
-            }
-            if (int.class.equals(targetType) || Integer.class.equals(targetType)) {
-                return Integer.valueOf(str);
-            }
-            if (long.class.equals(targetType) || Long.class.equals(targetType)) {
-                return convertToLong(str);
-            }
-            if (float.class.equals(targetType) || Float.class.equals(targetType)) {
-                return Float.valueOf(str);
-            }
-            if (double.class.equals(targetType) || Double.class.equals(targetType)) {
-                return Double.valueOf(str);
-            }
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException(
-                    String.format("Cannot convert '%s' to type '%s'", str, targetType.getSimpleName()), e);
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Object convertToLong(String str) {
-        String longStr = str;
-        if (longStr.endsWith("l")) {
-            longStr = longStr.substring(0, longStr.length() - 1);
-        }
-        return Long.valueOf(longStr);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("rawtypes")
     protected Object convertToEnumValue(String str, Class<Enum> enumType, boolean ignoreEnumCase) {
-        String errorMessage = "'%s' is not a valid value of enum '%s'.";
-        if (ignoreEnumCase) {
-            for (Enum<?> enumConstant : enumType.getEnumConstants()) {
-                if (str.equalsIgnoreCase(enumConstant.name())) {
-                    return enumConstant;
-                }
-            }
-        } else {
-            try {
-                @SuppressWarnings("unchecked")
-                Enum result = Enum.valueOf(enumType, str);
-                return result;
-
-            } catch (IllegalArgumentException e) {
-                errorMessage += " Please be aware of case sensitivity or use 'ignoreEnumCase'. Error was: " + e.getMessage();
-            }
-        }
-        throw new IllegalArgumentException(String.format(errorMessage, str, enumType.getSimpleName()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Object tryConvertUsingSingleStringParamConstructor(String str, Class<?> targetType) {
-        for (Constructor<?> constructor : targetType.getConstructors()) {
-            if (constructor.getParameterTypes().length == 1 && String.class.equals(constructor.getParameterTypes()[0])) {
-                try {
-                    return constructor.newInstance(str);
-                } catch (Exception e) {
-                    throw new IllegalArgumentException(
-                            String.format("Tried to invoke '%s' for argument '%s'. Exception was: %s", constructor, str,
-                                    e.getMessage()),
-                            e);
-                }
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

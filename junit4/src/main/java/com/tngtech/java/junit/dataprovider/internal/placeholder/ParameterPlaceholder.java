@@ -18,7 +18,6 @@ package com.tngtech.java.junit.dataprovider.internal.placeholder;
 import java.lang.reflect.Method;
 import java.util.Arrays;
 import java.util.List;
-
 import com.tngtech.java.junit.dataprovider.DataProvider;
 import com.tngtech.junit.dataprovider.placeholder.ArgumentPlaceholder;
 import com.tngtech.junit.dataprovider.placeholder.ReplacementData;
@@ -78,9 +77,10 @@ public class ParameterPlaceholder extends ArgumentPlaceholder {
     static final String STRING_NON_PRINTABLE = ArgumentPlaceholder.STRING_NON_PRINTABLE;
 
     // -- Begin: copied from origin BasePlaceholder for backwards compatibility reasons --------------------------------
-
     protected Method method;
+
     protected int idx;
+
     protected Object[] parameters;
 
     /**
@@ -91,9 +91,7 @@ public class ParameterPlaceholder extends ArgumentPlaceholder {
      * @param parameters of the current dataprovider test to be executed
      */
     public void setContext(Method method, int idx, Object[] parameters) {
-        this.method = method;
-        this.idx = idx;
-        this.parameters = Arrays.copyOf(parameters, parameters.length);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -106,15 +104,12 @@ public class ParameterPlaceholder extends ArgumentPlaceholder {
      * @return the given {@code formatPattern} containing the generated replacements instead of matching patterns
      */
     public String process(String formatPattern) {
-        ReplacementData data = ReplacementData.of(method, idx, Arrays.asList(parameters));
-        return super.process(data, formatPattern);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // -- End: copied from origin BasePlaceholder for backwards compatibility reasons ----------------------------------
-
     protected String getReplacementFor(String placeholder) {
-        ReplacementData data = ReplacementData.of(method, idx, Arrays.asList(parameters));
-        return super.getReplacementFor(placeholder, data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -129,16 +124,16 @@ public class ParameterPlaceholder extends ArgumentPlaceholder {
      * @see #formatAll(java.util.List)
      */
     protected String formatAll(Object[] parameters) {
-        return super.formatAll(Arrays.asList(parameters));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String formatAll(List<Object> arguments) {
-        return formatAll(arguments.toArray());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String format(Object param) {
-        return super.format(param);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

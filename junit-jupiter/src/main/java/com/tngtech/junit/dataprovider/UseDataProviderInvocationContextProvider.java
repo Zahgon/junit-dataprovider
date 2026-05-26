@@ -18,19 +18,16 @@ package com.tngtech.junit.dataprovider;
 import static com.tngtech.junit.dataprovider.Preconditions.checkArgument;
 import static com.tngtech.junit.dataprovider.Preconditions.checkNotNull;
 import static com.tngtech.junit.dataprovider.resolver.DataProviderMethodResolverHelper.findDataProviderMethods;
-
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Method;
 import java.util.List;
 import java.util.stream.Stream;
-
 import org.junit.jupiter.api.TestInfo;
 import org.junit.jupiter.api.extension.ExtensionContext;
 import org.junit.jupiter.api.extension.ExtensionContext.Namespace;
 import org.junit.jupiter.api.extension.ExtensionContext.Store;
 import org.junit.jupiter.api.extension.ParameterResolutionException;
 import org.junit.jupiter.api.extension.TestTemplateInvocationContext;
-
 import com.tngtech.junit.dataprovider.convert.ConverterContext;
 import com.tngtech.junit.dataprovider.convert.DataConverter;
 import com.tngtech.junit.dataprovider.resolver.DataProviderResolverContext;
@@ -44,48 +41,25 @@ import com.tngtech.junit.dataprovider.resolver.DataProviderResolverContext;
  * @see UseDataProvider
  * @see UseDataProviderExtension
  */
-public abstract class UseDataProviderInvocationContextProvider<TEST_ANNOTATION extends Annotation, DATAPROVIDER_ANNOTATION extends Annotation>
-        extends AbstractDataProviderInvocationContextProvider<TEST_ANNOTATION> {
+public abstract class UseDataProviderInvocationContextProvider<TEST_ANNOTATION extends Annotation, DATAPROVIDER_ANNOTATION extends Annotation> extends AbstractDataProviderInvocationContextProvider<TEST_ANNOTATION> {
 
-    protected static final Namespace NAMESPACE_USE_DATAPROVIDER = Namespace
-            .create(UseDataProviderInvocationContextProvider.class, "dataCache");
+    protected static final Namespace NAMESPACE_USE_DATAPROVIDER = Namespace.create(UseDataProviderInvocationContextProvider.class, "dataCache");
 
     private final Class<DATAPROVIDER_ANNOTATION> dataProviderAnnotationClass;
 
-    protected UseDataProviderInvocationContextProvider(Class<TEST_ANNOTATION> annotationClass,
-            Class<DATAPROVIDER_ANNOTATION> dataProviderAnnotationClass, DataConverter dataConverter) {
+    protected UseDataProviderInvocationContextProvider(Class<TEST_ANNOTATION> annotationClass, Class<DATAPROVIDER_ANNOTATION> dataProviderAnnotationClass, DataConverter dataConverter) {
         super(annotationClass, dataConverter);
         this.dataProviderAnnotationClass = dataProviderAnnotationClass;
     }
 
-    protected UseDataProviderInvocationContextProvider(Class<TEST_ANNOTATION> annotationClass,
-            Class<DATAPROVIDER_ANNOTATION> dataProviderAnnotationClass) {
+    protected UseDataProviderInvocationContextProvider(Class<TEST_ANNOTATION> annotationClass, Class<DATAPROVIDER_ANNOTATION> dataProviderAnnotationClass) {
         super(annotationClass);
         this.dataProviderAnnotationClass = dataProviderAnnotationClass;
     }
 
     @Override
-    protected Stream<TestTemplateInvocationContext> provideInvocationContexts(ExtensionContext context,
-            TEST_ANNOTATION annotation) {
-        Method testMethod = context.getRequiredTestMethod();
-
-        DataProviderResolverContext dataProviderResolverContext = getDataProviderResolverContext(context, annotation);
-        List<Method> dataProviderMethods = findDataProviderMethods(dataProviderResolverContext);
-
-        checkArgument(dataProviderMethods.size() > 0,
-                String.format("Could not find a dataprovider for test '%s' using resolvers '%s'.", testMethod,
-                        dataProviderResolverContext.getResolverClasses()));
-
-        return dataProviderMethods.stream().flatMap(dpm -> {
-            DATAPROVIDER_ANNOTATION dataProviderAnnotation = dpm.getAnnotation(dataProviderAnnotationClass);
-            boolean cacheDataProviderResult = cacheDataProviderResult(dataProviderAnnotation);
-
-            Object data = invokeDataProviderMethodToRetrieveData(dpm, cacheDataProviderResult, context);
-
-            return convertData(testMethod, data, getConverterContext(dataProviderAnnotation))
-                    .map(d -> (TestTemplateInvocationContext) new DataProviderInvocationContext(testMethod, d,
-                            getDisplayNameContext(dataProviderAnnotation)));
-        });
+    protected Stream<TestTemplateInvocationContext> provideInvocationContexts(ExtensionContext context, TEST_ANNOTATION annotation) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -93,8 +67,7 @@ public abstract class UseDataProviderInvocationContextProvider<TEST_ANNOTATION e
      * @param testAnnotation which annotates the test; never {@code null}
      * @return the dataprovider resolver context used to resolve the dataprovider and its data; never {@code null}
      */
-    protected abstract DataProviderResolverContext getDataProviderResolverContext(ExtensionContext extensionContext,
-            TEST_ANNOTATION testAnnotation);
+    protected abstract DataProviderResolverContext getDataProviderResolverContext(ExtensionContext extensionContext, TEST_ANNOTATION testAnnotation);
 
     /**
      * @param dataProviderAnnotation on the test method which is providing the converter context; never {@code null}
@@ -109,9 +82,8 @@ public abstract class UseDataProviderInvocationContextProvider<TEST_ANNOTATION e
      *         {@code true} for backwards compatibility reasons.
      * @see DataProvider#cache()
      */
-    protected boolean cacheDataProviderResult(
-            @SuppressWarnings("unused") DATAPROVIDER_ANNOTATION dataProviderAnnotation) {
-        return true;
+    protected boolean cacheDataProviderResult(@SuppressWarnings("unused") DATAPROVIDER_ANNOTATION dataProviderAnnotation) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -152,29 +124,7 @@ public abstract class UseDataProviderInvocationContextProvider<TEST_ANNOTATION e
      * @return a list of methods, each method bound to a parameter combination returned by the dataprovider
      * @throws NullPointerException if and only if one of the given arguments is {@code null}
      */
-    protected Object invokeDataProviderMethodToRetrieveData(Method dataProviderMethod, boolean cacheDataProviderResult,
-            ExtensionContext context) {
-        checkNotNull(dataProviderMethod, "'dataProviderMethod' must not be null");
-        checkNotNull(context, "'context' must not be null");
-
-        Store store = context.getRoot().getStore(NAMESPACE_USE_DATAPROVIDER);
-
-        Object cached = store.get(dataProviderMethod);
-        if (cached != null) {
-            return cached;
-        }
-        try {
-            Object data = context.getExecutableInvoker().invoke(dataProviderMethod, context.getTestInstance().orElse(null));
-            if (cacheDataProviderResult) {
-                store.put(dataProviderMethod, data);
-            }
-            return data;
-
-        } catch (Exception e) {
-            throw new ParameterResolutionException(
-                    String.format("Exception while invoking dataprovider method '%s': %s", dataProviderMethod.getName(),
-                            e.getMessage()),
-                    e);
-        }
+    protected Object invokeDataProviderMethodToRetrieveData(Method dataProviderMethod, boolean cacheDataProviderResult, ExtensionContext context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

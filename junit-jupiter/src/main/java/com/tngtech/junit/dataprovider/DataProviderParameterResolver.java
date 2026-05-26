@@ -16,12 +16,10 @@
 package com.tngtech.junit.dataprovider;
 
 import static com.tngtech.junit.dataprovider.Preconditions.checkNotNull;
-
 import java.lang.reflect.Executable;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
-
 import org.junit.jupiter.api.extension.ExtensionContext;
 import org.junit.jupiter.api.extension.ParameterContext;
 import org.junit.jupiter.api.extension.ParameterResolutionException;
@@ -37,14 +35,11 @@ class DataProviderParameterResolver implements ParameterResolver {
 
     @Override
     public boolean supportsParameter(ParameterContext parameterContext, ExtensionContext extensionContext) {
-        Executable declaringExecutable = parameterContext.getParameter().getDeclaringExecutable();
-        Method testMethod = extensionContext.getTestMethod().orElse(null);
-        return declaringExecutable.equals(testMethod) && parameterContext.getIndex() < arguments.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public Object resolveParameter(ParameterContext parameterContext, ExtensionContext extensionContext)
-            throws ParameterResolutionException {
-        return arguments.get(parameterContext.getIndex());
+    public Object resolveParameter(ParameterContext parameterContext, ExtensionContext extensionContext) throws ParameterResolutionException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -18,7 +18,6 @@ package com.tngtech.junit.dataprovider.convert;
 import static com.tngtech.junit.dataprovider.Preconditions.checkArgument;
 import static com.tngtech.junit.dataprovider.Preconditions.checkNotNull;
 import static com.tngtech.junit.dataprovider.Preconditions.checkState;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -54,30 +53,10 @@ public class DataConverter {
      * @throws ClassCastException if and only if {@code data} is not a compatible type
      */
     public List<Object[]> convert(Object data, boolean isVarargs, Class<?>[] parameterTypes, ConverterContext context) {
-        checkNotNull(parameterTypes, "'parameterTypes' must not be null");
-        checkArgument(parameterTypes.length != 0, "'parameterTypes' must not be empty");
-
-        if (data instanceof Object[][]) {
-            return convert((Object[][]) data, isVarargs, parameterTypes, context);
-
-        } else if (data instanceof String[]) {
-            checkState(context != null, "'context' must not be null for 'String[]' data");
-            return convert((String[]) data, isVarargs, parameterTypes, context);
-
-        } else if (data instanceof Object[]) {
-            return convert((Object[]) data, isVarargs, parameterTypes, context);
-
-        } else if (data instanceof Iterable) {
-            @SuppressWarnings("rawtypes")
-            Iterable iterableData = (Iterable) data;
-            return convert(iterableData, isVarargs, parameterTypes, context);
-        }
-        throw new ClassCastException(
-                String.format("Cannot cast to either Object[][], Object[], String[], or Iterable because data was: %s", data));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private List<Object[]> convert(Object[][] data, boolean isVarargs, Class<?>[] parameterTypes,
-            ConverterContext config) {
+    private List<Object[]> convert(Object[][] data, boolean isVarargs, Class<?>[] parameterTypes, ConverterContext config) {
         List<Object[]> result = new ArrayList<Object[]>();
         for (Object[] arguments : data) {
             result.add(config.getObjectArrayConverter().convert(arguments, isVarargs, parameterTypes));
@@ -85,8 +64,7 @@ public class DataConverter {
         return result;
     }
 
-    private List<Object[]> convert(String[] data, boolean isVarargs, Class<?>[] parameterTypes,
-            ConverterContext context) {
+    private List<Object[]> convert(String[] data, boolean isVarargs, Class<?>[] parameterTypes, ConverterContext context) {
         List<Object[]> result = new ArrayList<Object[]>();
         int idx = 0;
         for (String argString : data) {
@@ -95,8 +73,7 @@ public class DataConverter {
         return result;
     }
 
-    private List<Object[]> convert(Object[] data, boolean isVarargs, Class<?>[] parameterTypes,
-            ConverterContext context) {
+    private List<Object[]> convert(Object[] data, boolean isVarargs, Class<?>[] parameterTypes, ConverterContext context) {
         List<Object[]> result = new ArrayList<Object[]>();
         for (Object argument : data) {
             result.add(context.getSingleArgConverter().convert(argument, isVarargs, parameterTypes));
@@ -104,15 +81,13 @@ public class DataConverter {
         return result;
     }
 
-    private List<Object[]> convert(Iterable<?> data, boolean isVarargs, Class<?>[] parameterTypes,
-            ConverterContext context) {
+    private List<Object[]> convert(Iterable<?> data, boolean isVarargs, Class<?>[] parameterTypes, ConverterContext context) {
         List<Object[]> result = new ArrayList<Object[]>();
         for (Object arguments : data) {
             if (arguments != null && Iterable.class.isAssignableFrom(arguments.getClass())) {
                 @SuppressWarnings("rawtypes")
                 Iterable iterable = (Iterable) arguments;
                 result.add(context.getObjectArrayConverter().convert(toArray(iterable), isVarargs, parameterTypes));
-
             } else {
                 result.add(context.getSingleArgConverter().convert(arguments, isVarargs, parameterTypes));
             }

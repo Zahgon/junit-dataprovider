@@ -16,7 +16,6 @@
 package com.tngtech.junit.dataprovider.resolver;
 
 import static com.tngtech.junit.dataprovider.Preconditions.checkNotNull;
-
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -37,22 +36,7 @@ public class DataProviderMethodResolverHelper {
      * @throws NullPointerException if and only if given context is {@code null}
      */
     public static List<Method> findDataProviderMethods(DataProviderResolverContext context) {
-        checkNotNull(context, "'context' must not be null");
-
-        List<Method> result = new ArrayList<Method>();
-        for (Class<? extends DataProviderMethodResolver> resolverClass : context.getResolverClasses()) {
-            DataProviderMethodResolver resolver = newInstance(resolverClass);
-
-            List<Method> dataProviderMethods = resolver.resolve(context);
-            if (context.getResolveStrategy() == ResolveStrategy.UNTIL_FIRST_MATCH && !dataProviderMethods.isEmpty()) {
-                result.addAll(dataProviderMethods);
-                break;
-
-            } else if (context.getResolveStrategy() == ResolveStrategy.AGGREGATE_ALL_MATCHES) {
-                result.addAll(dataProviderMethods);
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static <T> T newInstance(Class<T> clazz) {
@@ -61,24 +45,18 @@ public class DataProviderMethodResolverHelper {
             constructor = clazz.getDeclaredConstructor();
             constructor.setAccessible(true);
         } catch (NoSuchMethodException e) {
-            throw new IllegalArgumentException(
-                    String.format("Could not find default constructor to instantiate '%s'.", clazz), e);
+            throw new IllegalArgumentException(String.format("Could not find default constructor to instantiate '%s'.", clazz), e);
         } catch (SecurityException e) {
-            throw new IllegalArgumentException(String.format(
-                    "Security violation while trying to access default constructor to instantiate '%s'.", clazz), e);
+            throw new IllegalArgumentException(String.format("Security violation while trying to access default constructor to instantiate '%s'.", clazz), e);
         }
         try {
             return constructor.newInstance();
         } catch (IllegalAccessException e) {
-            throw new IllegalArgumentException(
-                    String.format("Could not access default constructor to instantiate '%s'.", clazz), e);
+            throw new IllegalArgumentException(String.format("Could not access default constructor to instantiate '%s'.", clazz), e);
         } catch (InstantiationException e) {
-            throw new IllegalArgumentException(
-                    String.format("Could not instantiate '%s' using default constructor.", clazz), e);
+            throw new IllegalArgumentException(String.format("Could not instantiate '%s' using default constructor.", clazz), e);
         } catch (InvocationTargetException e) {
-            throw new IllegalArgumentException(
-                    String.format("The default constructor of '%s' has thrown an exception: %s", clazz, e.getMessage()),
-                    e);
+            throw new IllegalArgumentException(String.format("The default constructor of '%s' has thrown an exception: %s", clazz, e.getMessage()), e);
         }
     }
 }

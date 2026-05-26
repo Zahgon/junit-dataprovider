@@ -17,7 +17,6 @@ package com.tngtech.junit.dataprovider.convert;
 
 import static com.tngtech.junit.dataprovider.Preconditions.checkArgument;
 import static com.tngtech.junit.dataprovider.Preconditions.checkNotNull;
-
 import java.lang.reflect.Method;
 
 public abstract class AbstractObjectConverter<V> {
@@ -47,53 +46,24 @@ public abstract class AbstractObjectConverter<V> {
      * @throws IllegalArgumentException if and only if the {@code arguments} does not match the given parameter types
      */
     protected void checkIfArgumentsMatchParameterTypes(Object[] arguments, Class<?>[] parameterTypes) {
-        checkNotNull(arguments, "'arguments' must not be null");
-        checkNotNull(parameterTypes, "'testMethod' must not be null");
-        checkArgument(parameterTypes.length >= arguments.length,
-                "Expected at most %d arguments for test method but got %d.", parameterTypes.length, arguments.length);
-
-        for (int idx = 0; idx < arguments.length; idx++) {
-            Object object = arguments[idx];
-            if (object != null) {
-                Class<?> paramType = parameterTypes[idx];
-                if (!paramType.isInstance(object) && !isWrappedInstance(paramType, object)
-                        && !isWideningConversion(paramType, object)) {
-                    throw new IllegalArgumentException(
-                            String.format("Parameter number %d is of type '%s' but argument given is '%s' of type '%s'",
-                                    idx, paramType.getSimpleName(), object, object.getClass().getSimpleName()));
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isWrappedInstance(Class<?> clazz, Object object) {
-        return (boolean.class.equals(clazz) && object instanceof Boolean)
-                || (byte.class.equals(clazz) && object instanceof Byte)
-                || (char.class.equals(clazz) && object instanceof Character)
-                || (double.class.equals(clazz) && object instanceof Double)
-                || (float.class.equals(clazz) && object instanceof Float)
-                || (int.class.equals(clazz) && object instanceof Integer)
-                || (long.class.equals(clazz) && object instanceof Long)
-                || (short.class.equals(clazz) && object instanceof Short)
-                || (void.class.equals(clazz) && object instanceof Void);
+        return (boolean.class.equals(clazz) && object instanceof Boolean) || (byte.class.equals(clazz) && object instanceof Byte) || (char.class.equals(clazz) && object instanceof Character) || (double.class.equals(clazz) && object instanceof Double) || (float.class.equals(clazz) && object instanceof Float) || (int.class.equals(clazz) && object instanceof Integer) || (long.class.equals(clazz) && object instanceof Long) || (short.class.equals(clazz) && object instanceof Short) || (void.class.equals(clazz) && object instanceof Void);
     }
 
     private boolean isWideningConversion(Class<?> clazz, Object object) {
         // byte to short, int, long, float, or double
-        if ((short.class.equals(clazz) || int.class.equals(clazz) || long.class.equals(clazz)
-                || float.class.equals(clazz) || double.class.equals(clazz))
-                && object instanceof Byte) {
+        if ((short.class.equals(clazz) || int.class.equals(clazz) || long.class.equals(clazz) || float.class.equals(clazz) || double.class.equals(clazz)) && object instanceof Byte) {
             return true;
         }
-
         // short or char to int, long, float, or double
-        if ((int.class.equals(clazz) || long.class.equals(clazz) || float.class.equals(clazz) || double.class
-                .equals(clazz)) && (object instanceof Short || object instanceof Character)) {
+        if ((int.class.equals(clazz) || long.class.equals(clazz) || float.class.equals(clazz) || double.class.equals(clazz)) && (object instanceof Short || object instanceof Character)) {
             return true;
         }
         // int to long, float, or double
-        if ((long.class.equals(clazz) || float.class.equals(clazz) || double.class.equals(clazz))
-                && object instanceof Integer) {
+        if ((long.class.equals(clazz) || float.class.equals(clazz) || double.class.equals(clazz)) && object instanceof Integer) {
             return true;
         }
         // long to float or double

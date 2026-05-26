@@ -38,9 +38,7 @@ public class NamedArgumentPlaceholder extends AbstractArgumentPlaceholder {
 
     @Override
     protected String getReplacementFor(String placeholder, ReplacementData data) {
-        FromAndTo fromAndTo = calcFromAndToForSubscriptAndArguments(placeholder, 4, data.getArguments().size());
-        return formatAll(getSubArrayOfMethodParameters(data.getTestMethod(), fromAndTo),
-                data.getArguments().subList(fromAndTo.from, fromAndTo.to));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -52,26 +50,13 @@ public class NamedArgumentPlaceholder extends AbstractArgumentPlaceholder {
      * @return the formatted {@link String} of the given {@link Parameter}{@code []} and {@link List}{@code <Object>}
      */
     protected String formatAll(Parameter[] parameters, List<Object> arguments) {
-        StringBuilder stringBuilder = new StringBuilder();
-        for (int idx = 0; idx < arguments.size(); idx++) {
-            String parameterName = (parameters.length > idx) ? parameters[idx].getName() : "?";
-            Object argument = arguments.get(idx);
-
-            stringBuilder.append(parameterName).append("=").append(format(argument));
-            if (idx < arguments.size() - 1) {
-                stringBuilder.append(", ");
-            }
-        }
-        return stringBuilder.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Parameter[] getSubArrayOfMethodParameters(Method testMethod, FromAndTo fromAndTo) {
         Parameter[] parameters = testMethod.getParameters();
         if (parameters.length > 0 && !parameters[0].isNamePresent()) {
-            logger.warning(String.format("Parameter names on method '%s' are not available"
-                    + ". To store formal parameter names, compile the source file with the '-parameters' option"
-                    + ". See also https://docs.oracle.com/javase/tutorial/reflect/member/methodparameterreflection.html",
-                    testMethod));
+            logger.warning(String.format("Parameter names on method '%s' are not available" + ". To store formal parameter names, compile the source file with the '-parameters' option" + ". See also https://docs.oracle.com/javase/tutorial/reflect/member/methodparameterreflection.html", testMethod));
         }
         return Arrays.copyOfRange(parameters, fromAndTo.from, fromAndTo.to);
     }

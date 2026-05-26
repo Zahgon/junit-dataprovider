@@ -17,7 +17,6 @@ package com.tngtech.java.junit.dataprovider.format;
 
 import java.lang.reflect.Method;
 import java.util.List;
-
 import com.tngtech.junit.dataprovider.format.DataProviderTestNameFormatter;
 import com.tngtech.junit.dataprovider.placeholder.BasePlaceholder;
 import com.tngtech.junit.dataprovider.placeholder.ReplacementData;
@@ -25,6 +24,7 @@ import com.tngtech.junit.dataprovider.placeholder.ReplacementData;
 public class DataProviderPlaceholderFormatter implements DataProviderTestNameFormatter {
 
     private final String nameFormat;
+
     private final List<? extends BasePlaceholder> placeholders;
 
     public DataProviderPlaceholderFormatter(String nameFormat, List<? extends BasePlaceholder> placeholders) {
@@ -34,20 +34,6 @@ public class DataProviderPlaceholderFormatter implements DataProviderTestNameFor
 
     @Override
     public String format(Method testMethod, int invocationIndex, List<Object> arguments) {
-        String result = nameFormat;
-        for (BasePlaceholder placeholder : placeholders) {
-            if (placeholder instanceof com.tngtech.java.junit.dataprovider.internal.placeholder.BasePlaceholder) {
-                com.tngtech.java.junit.dataprovider.internal.placeholder.BasePlaceholder placeHolder = (com.tngtech.java.junit.dataprovider.internal.placeholder.BasePlaceholder) placeholder;
-                synchronized (placeHolder) {
-                    placeHolder.setContext(testMethod, invocationIndex, arguments.toArray());
-                    result = placeHolder.process(result);
-                }
-
-            } else {
-                ReplacementData data = ReplacementData.of(testMethod, invocationIndex, arguments);
-                result = placeholder.process(data, result);
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

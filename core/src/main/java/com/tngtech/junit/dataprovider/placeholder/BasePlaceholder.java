@@ -45,14 +45,7 @@ public abstract class BasePlaceholder {
      * @return the given {@code formatPattern} containing the generated replacements instead of matching patterns
      */
     public String process(ReplacementData data, String formatPattern) {
-        StringBuffer sb = new StringBuffer();
-
-        Matcher matcher = pattern.matcher(formatPattern);
-        while (matcher.find()) {
-            matcher.appendReplacement(sb, Matcher.quoteReplacement(getReplacementFor(matcher.group(), data)));
-        }
-        matcher.appendTail(sb);
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

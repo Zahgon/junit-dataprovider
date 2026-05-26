@@ -31,8 +31,7 @@ public class ArgumentPlaceholder extends AbstractArgumentPlaceholder {
 
     @Override
     protected String getReplacementFor(String placeholder, ReplacementData data) {
-        FromAndTo fromAndTo = calcFromAndToForSubscriptAndArguments(placeholder, 3, data.getArguments().size());
-        return formatAll(data.getArguments().subList(fromAndTo.from, fromAndTo.to));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -43,13 +42,6 @@ public class ArgumentPlaceholder extends AbstractArgumentPlaceholder {
      * @return the {@link String} representation of the given {@link List}{@code <Object>}
      */
     protected String formatAll(List<Object> arguments) {
-        StringBuilder stringBuilder = new StringBuilder();
-        for (int i = 0; i < arguments.size(); i++) {
-            stringBuilder.append(format(arguments.get(i)));
-            if (i < arguments.size() - 1) {
-                stringBuilder.append(", ");
-            }
-        }
-        return stringBuilder.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

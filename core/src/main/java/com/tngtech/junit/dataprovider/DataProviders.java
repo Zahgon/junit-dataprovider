@@ -16,7 +16,6 @@
 package com.tngtech.junit.dataprovider;
 
 import static com.tngtech.junit.dataprovider.Preconditions.checkNotNull;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -36,8 +35,8 @@ public class DataProviders {
      * @return an {@link Object} array containing all the given {@code args}
      * @see #$$
      */
-    public static Object[] $(Object... args) { // define it with <T> produces var-args warning on user side for java < 6
-        return args;
+    public static Object[] $(Object... args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -60,7 +59,7 @@ public class DataProviders {
      * @see #$
      */
     public static Object[][] $$(Object[]... args) {
-        return args;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,11 +69,7 @@ public class DataProviders {
      * @return an array which contains {@link Object} arrays for each single argument
      */
     public static Object[][] testForEach(Object... args) {
-        Object[][] result = new Object[args.length][1];
-        for (int idx = 0; idx < args.length; idx++) {
-            result[idx][0] = args[idx];
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,8 +81,7 @@ public class DataProviders {
      * @throws NullPointerException if and only if given {@code enumClass} is {@code null}
      */
     public static <E extends Enum<E>> Object[][] testForEach(Class<E> enumClass) {
-        checkNotNull(enumClass, "'enumClass' must not be null");
-        return testForEach((Object[]) enumClass.getEnumConstants());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -104,17 +98,7 @@ public class DataProviders {
      * @return an {@link Object} array array containing the cross product of the given {@code rows}
      */
     public static Object[][] crossProduct(Object[][] rows1, Object[][] rows2) {
-        Object[][] rowsOut = new Object[rows1.length * rows2.length][];
-        int indexOut = 0;
-        for (Object[] row1 : rows1) {
-            for (Object[] row2 : rows2) {
-                Object[] rowOut = new Object[row1.length + row2.length];
-                System.arraycopy(row1, 0, rowOut, 0, row1.length);
-                System.arraycopy(row2, 0, rowOut, row1.length, row2.length);
-                rowsOut[indexOut++] = rowOut;
-            }
-        }
-        return rowsOut;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -131,14 +115,7 @@ public class DataProviders {
      * @return an {@link Object} array array containing the cross product of the given {@code rows}
      */
     public static Object[][] crossProductSingleArg(Object[] rows1, Object[] rows2) {
-        Object[][] rowsOut = new Object[rows1.length * rows2.length][];
-        int indexOut = 0;
-        for (Object entry1 : rows1) {
-            for (Object entry2 : rows2) {
-                rowsOut[indexOut++] = new Object[] { entry1, entry2 };
-            }
-        }
-        return rowsOut;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -159,15 +136,8 @@ public class DataProviders {
      *            e.g. {@code List<List<Integer>>}
      * @return an {@link Object} array array containing the cross product of the given {@code rows}
      */
-    public static <T extends Iterable<?>, V extends Iterable<?>> Object[][] crossProduct(Iterable<T> rows1,
-            Iterable<V> rows2) {
-        List<List<Object>> rowsOut = new ArrayList<List<Object>>();
-        for (Iterable<?> row1 : rows1) {
-            for (Iterable<?> row2 : rows2) {
-                rowsOut.add(concat(row1, row2));
-            }
-        }
-        return convert(rowsOut);
+    public static <T extends Iterable<?>, V extends Iterable<?>> Object[][] crossProduct(Iterable<T> rows1, Iterable<V> rows2) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -185,13 +155,7 @@ public class DataProviders {
      * @return an {@link Object} array array containing the cross product of the given {@code rows}
      */
     public static Object[][] crossProductSingleArg(Iterable<?> rows1, Iterable<?> rows2) {
-        List<List<Object>> rowsOut = new ArrayList<List<Object>>();
-        for (Object row1 : rows1) {
-            for (Object row2 : rows2) {
-                rowsOut.add(Arrays.asList(row1, row2));
-            }
-        }
-        return convert(rowsOut);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static List<Object> concat(Iterable<?> row1, Iterable<?> row2) {
